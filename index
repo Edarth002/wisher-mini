@@ -178,7 +178,7 @@
     </div>
 
     <section class="card" role="region" aria-labelledby="title">
-      <h1 id="title" aria-live="polite">Happy New Month 🎉</h1>
+      <h1 id="title" aria-live="polite">Happy New Month Engr. Obinna🎉</h1>
       <p class="tagline">Wishing you fresh joy, bold wins, and bright moments all month long. Let it sparkle! ✨</p>
 
       <div class="chips" aria-hidden="true">
@@ -190,7 +190,6 @@
       </div>
 
       <a class="ribbon" href="#" onclick="return false">Celebrate • Keep Shining</a>
-      <div class="note">Tip: Press <strong>F11</strong> for full screen 🎈</div>
 
       <!-- Confetti layer -->
       <div class="confetti" aria-hidden="true">
