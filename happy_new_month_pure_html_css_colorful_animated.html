@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy New Month ✨</title>
+  <style>
+    :root{
+      --bg1:#8a5cff;  /* purple */
+      --bg2:#ff5ea3;  /* pink */
+      --bg3:#ffaa2b;  /* orange */
+      --bg4:#2dd4bf;  /* teal */
+      --bg5:#60a5fa;  /* blue */
+      --text:#0b0b0f;
+      --white:#ffffff;
+    }
+
+    /* Reset + base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      overflow:hidden;
+      /* Animated gradient background */
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(255,255,255,.8), transparent 60%),
+                  radial-gradient(800px 600px at 90% 20%, rgba(255,255,255,.5), transparent 60%),
+                  conic-gradient(from 0deg at 50% 50%, var(--bg1), var(--bg2), var(--bg3), var(--bg4), var(--bg5), var(--bg1));
+      background-size: 100% 100%, 100% 100%, 200% 200%;
+      animation: spinBG 22s linear infinite;
+    }
+
+    @keyframes spinBG {
+      0%{ background-position: center, center, 0% 0%; }
+      50%{ background-position: center, center, 100% 100%; }
+      100%{ background-position: center, center, 0% 0%; }
+    }
+
+    /* Content card */
+    .stage{
+      position:relative;
+      display:grid;
+      place-items:center;
+      min-height:100dvh;
+      padding: clamp(16px, 3vw, 48px);
+      isolation:isolate;
+    }
+
+    .card{
+      position:relative;
+      width:min(100%, 900px);
+      border-radius:28px;
+      padding:clamp(20px, 4vw, 56px);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      text-align:center;
+      overflow:hidden;
+    }
+
+    /* Glow ring */
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      padding:2px; border-radius:inherit;
+      background: conic-gradient(from 90deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4), var(--bg5), var(--bg1));
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: ring 10s linear infinite;
+    }
+
+    @keyframes ring { to { transform: rotate(1turn); } }
+
+    /* Headline */
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(38px, 7vw, 96px);
+      line-height:1.05;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4), var(--bg5));
+      -webkit-background-clip: text; background-clip:text; color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,0.06));
+      animation: shimmer 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer{
+      0%,100%{ letter-spacing:0.5px; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.06)); }
+      50%{ letter-spacing:1.5px; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2)); }
+    }
+
+    p.tagline{
+      margin:0 auto clamp(18px, 2.5vw, 28px);
+      max-width: 56ch;
+      font-size: clamp(16px, 2.3vw, 22px);
+      line-height:1.35;
+      color:#1a1a22;
+    }
+
+    .chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom: clamp(18px, 3vw, 28px); }
+    .chip{
+      padding:10px 14px; border-radius:999px; font-weight:600; font-size:14px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
+      border:1px solid rgba(0,0,0,0.06);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Floating decorative blobs */
+    .blobs > span{
+      position:absolute; inset:auto; z-index:-1; opacity:.6;
+      border-radius:50%; filter: blur(20px);
+      animation: float 12s ease-in-out infinite;
+    }
+    .blobs > span:nth-child(1){ width:160px; height:160px; background:var(--bg1); left: -40px; top: -40px; animation-duration: 13s; }
+    .blobs > span:nth-child(2){ width:220px; height:220px; background:var(--bg2); right: -60px; top: 10px; animation-duration: 16s; }
+    .blobs > span:nth-child(3){ width:200px; height:200px; background:var(--bg3); left: 10%; bottom: -80px; animation-duration: 17s; }
+    .blobs > span:nth-child(4){ width:180px; height:180px; background:var(--bg4); right: 12%; bottom: -60px; animation-duration: 15s; }
+    @keyframes float{
+      0%,100%{ transform: translateY(0) translateX(0) scale(1); }
+      50%{ transform: translateY(-16px) translateX(8px) scale(1.05); }
+    }
+
+    /* Confetti rain */
+    .confetti{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .confetti i{
+      position:absolute; top:-10vh;
+      width:10px; height:16px; border-radius:2px;
+      transform: rotate(var(--rot));
+      background: var(--col);
+      animation: fall var(--dur) linear infinite;
+      animation-delay: var(--del);
+      left: var(--x);
+    }
+    @keyframes fall{
+      0%{ transform: translateY(-10vh) rotate(var(--rot)); opacity: 0; }
+      5%{ opacity: 1; }
+      100%{ transform: translateY(110vh) rotate(calc(var(--rot) + 1turn)); opacity: 1; }
+    }
+
+    /* Color cycling for confetti */
+    .confetti i:nth-child(5n+1){ --col:#f87171; } /* red */
+    .confetti i:nth-child(5n+2){ --col:#fbbf24; } /* amber */
+    .confetti i:nth-child(5n+3){ --col:#34d399; } /* emerald */
+    .confetti i:nth-child(5n+4){ --col:#60a5fa; } /* blue */
+    .confetti i:nth-child(5n+5){ --col:#a78bfa; } /* violet */
+
+    /* CTA ribbon */
+    .ribbon{
+      display:inline-block; position:relative; margin-top:6px;
+      padding:12px 18px; border-radius:999px; font-weight:700; text-decoration:none; color:#0b1220;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.65));
+      border:1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(255,255,255,0.8);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .ribbon:hover{ transform: translateY(-2px); box-shadow: 0 16px 32px rgba(0,0,0,0.16), inset 0 0 0 1px rgba(255,255,255,0.9); }
+
+    /* Footer note */
+    .note{ margin-top:18px; font-size:13px; opacity:.75 }
+
+    /* Accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      body{ animation: none; }
+      .blobs > span, .confetti i{ animation: none; }
+      .card::before{ animation: none; }
+      h1{ animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" aria-label="Happy New Month celebration">
+    <!-- Floating color blobs -->
+    <div class="blobs" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <section class="card" role="region" aria-labelledby="title">
+      <h1 id="title" aria-live="polite">Happy New Month 🎉</h1>
+      <p class="tagline">Wishing you fresh joy, bold wins, and bright moments all month long. Let it sparkle! ✨</p>
+
+      <div class="chips" aria-hidden="true">
+        <span class="chip">Joy</span>
+        <span class="chip">Peace</span>
+        <span class="chip">Growth</span>
+        <span class="chip">Favour</span>
+        <span class="chip">Good News</span>
+      </div>
+
+      <a class="ribbon" href="#" onclick="return false">Celebrate • Keep Shining</a>
+      <div class="note">Tip: Press <strong>F11</strong> for full screen 🎈</div>
+
+      <!-- Confetti layer -->
+      <div class="confetti" aria-hidden="true">
+        <!-- 80 pieces of confetti with varied positions, delays and durations via inline CSS custom props -->
+        <!-- You can add or remove <i> elements to increase/decrease density -->
+        
+        <i style="--x:1%; --rot:-30deg; --del:.0s; --dur:8.2s"></i>
+        <i style="--x:4%; --rot:20deg; --del:.6s; --dur:7.8s"></i>
+        <i style="--x:7%; --rot:-10deg; --del:.2s; --dur:9.1s"></i>
+        <i style="--x:10%; --rot:12deg; --del:1.1s; --dur:8.6s"></i>
+        <i style="--x:13%; --rot:-18deg; --del:.9s; --dur:7.7s"></i>
+        <i style="--x:16%; --rot:35deg; --del:.3s; --dur:8.9s"></i>
+        <i style="--x:19%; --rot:-42deg; --del:1.4s; --dur:9.4s"></i>
+        <i style="--x:22%; --rot:10deg; --del:.4s; --dur:7.6s"></i>
+        <i style="--x:25%; --rot:-26deg; --del:1.2s; --dur:8.5s"></i>
+        <i style="--x:28%; --rot:6deg; --del:.8s; --dur:9.2s"></i>
+        <i style="--x:31%; --rot:-14deg; --del:.1s; --dur:8.8s"></i>
+        <i style="--x:34%; --rot:22deg; --del:1.0s; --dur:8.1s"></i>
+        <i style="--x:37%; --rot:-8deg; --del:1.5s; --dur:9.0s"></i>
+        <i style="--x:40%; --rot:14deg; --del:.5s; --dur:7.9s"></i>
+        <i style="--x:43%; --rot:-32deg; --del:.7s; --dur:8.7s"></i>
+        <i style="--x:46%; --rot:8deg; --del:1.3s; --dur:8.3s"></i>
+        <i style="--x:49%; --rot:-20deg; --del:1.1s; --dur:9.3s"></i>
+        <i style="--x:52%; --rot:18deg; --del:.2s; --dur:8.4s"></i>
+        <i style="--x:55%; --rot:-5deg; --del:.9s; --dur:7.8s"></i>
+        <i style="--x:58%; --rot:28deg; --del:.3s; --dur:9.1s"></i>
+        <i style="--x:61%; --rot:-12deg; --del:1.2s; --dur:8.5s"></i>
+        <i style="--x:64%; --rot:16deg; --del:.6s; --dur:7.7s"></i>
+        <i style="--x:67%; --rot:-24deg; --del:1.4s; --dur:8.9s"></i>
+        <i style="--x:70%; --rot:10deg; --del:.1s; --dur:8.2s"></i>
+        <i style="--x:73%; --rot:-18deg; --del:1.0s; --dur:9.0s"></i>
+        <i style="--x:76%; --rot:30deg; --del:.5s; --dur:8.6s"></i>
+        <i style="--x:79%; --rot:-36deg; --del:.8s; --dur:9.4s"></i>
+        <i style="--x:82%; --rot:12deg; --del:1.3s; --dur:8.3s"></i>
+        <i style="--x:85%; --rot:-28deg; --del:.4s; --dur:8.7s"></i>
+        <i style="--x:88%; --rot:18deg; --del:1.5s; --dur:7.9s"></i>
+        <i style="--x:91%; --rot:-8deg; --del:.7s; --dur:8.8s"></i>
+        <i style="--x:94%; --rot:24deg; --del:.9s; --dur:8.1s"></i>
+        <i style="--x:97%; --rot:-14deg; --del:.2s; --dur:9.2s"></i>
+        <!-- + 48 more for density -->
+        <i style="--x:2%; --rot:-12deg; --del:.15s; --dur:8.6s"></i>
+        <i style="--x:6%; --rot:18deg; --del:.35s; --dur:9.0s"></i>
+        <i style="--x:9%; --rot:-22deg; --del:.55s; --dur:7.9s"></i>
+        <i style="--x:12%; --rot:8deg; --del:.75s; --dur:8.5s"></i>
+        <i style="--x:15%; --rot:-18deg; --del:.95s; --dur:9.3s"></i>
+        <i style="--x:18%; --rot:26deg; --del:1.15s; --dur:8.4s"></i>
+        <i style="--x:21%; --rot:-6deg; --del:1.35s; --dur:8.8s"></i>
+        <i style="--x:24%; --rot:14deg; --del:1.55s; --dur:8.0s"></i>
+        <i style="--x:27%; --rot:-30deg; --del:1.75s; --dur:9.1s"></i>
+        <i style="--x:30%; --rot:10deg; --del:1.95s; --dur:7.8s"></i>
+        <i style="--x:33%; --rot:-16deg; --del:2.15s; --dur:8.7s"></i>
+        <i style="--x:36%; --rot:20deg; --del:2.35s; --dur:8.2s"></i>
+        <i style="--x:39%; --rot:-8deg; --del:2.55s; --dur:8.9s"></i>
+        <i style="--x:42%; --rot:16deg; --del:2.75s; --dur:8.3s"></i>
+        <i style="--x:45%; --rot:-24deg; --del:2.95s; --dur:9.0s"></i>
+        <i style="--x:48%; --rot:6deg; --del:3.15s; --dur:8.6s"></i>
+        <i style="--x:51%; --rot:-12deg; --del:3.35s; --dur:7.9s"></i>
+        <i style="--x:54%; --rot:18deg; --del:3.55s; --dur:8.5s"></i>
+        <i style="--x:57%; --rot:-28deg; --del:3.75s; --dur:9.2s"></i>
+        <i style="--x:60%; --rot:12deg; --del:3.95s; --dur:8.1s"></i>
+        <i style="--x:63%; --rot:-20deg; --del:4.15s; --dur:8.8s"></i>
+        <i style="--x:66%; --rot:24deg; --del:4.35s; --dur:8.4s"></i>
+        <i style="--x:69%; --rot:-10deg; --del:4.55s; --dur:9.1s"></i>
+        <i style="--x:72%; --rot:14deg; --del:4.75s; --dur:7.7s"></i>
+        <i style="--x:75%; --rot:-32deg; --del:4.95s; --dur:8.9s"></i>
+        <i style="--x:78%; --rot:8deg; --del:5.15s; --dur:8.6s"></i>
+        <i style="--x:81%; --rot:-18deg; --del:5.35s; --dur:8.0s"></i>
+        <i style="--x:84%; --rot:30deg; --del:5.55s; --dur:9.3s"></i>
+        <i style="--x:87%; --rot:-26deg; --del:5.75s; --dur:8.2s"></i>
+        <i style="--x:90%; --rot:10deg; --del:5.95s; --dur:8.7s"></i>
+        <i style="--x:93%; --rot:-14deg; --del:6.15s; --dur:7.8s"></i>
+        <i style="--x:96%; --rot:22deg; --del:6.35s; --dur:9.0s"></i>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
